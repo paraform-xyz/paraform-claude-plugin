@@ -8,6 +8,8 @@ Recruiters and hiring managers both use it to stay on top of their work: see wha
 
 Claude acts as you. It sees only what your Paraform account can see and does only what your account allows. Before anything changes your account, Claude shows you the change and waits for your yes. Sign in with your Paraform account; there are no API keys to manage.
 
+Claude helps people make hiring decisions; it never makes them. It suggests and summarizes, and every decision about a candidate stays with you. Answers come live from your Paraform account under Paraform's privacy policy, and the connector keeps no copy of them.
+
 ## Get started
 
 Add the marketplace, install the plugin, then sign in with your Paraform account when asked:
@@ -33,4 +35,3 @@ Requests run through your Paraform account. Some skills send data to service pro
 - Support: https://knowledge.paraform.com
 - Privacy: https://www.paraform.com/privacy-policy
 - Terms: https://www.paraform.com/terms-of-use
-
