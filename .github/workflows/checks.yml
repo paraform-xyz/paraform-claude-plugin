@@ -15,36 +15,45 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # same CLI version the paraform build validates with
+      # install outside the checkout: a PR's .npmrc must not pick the registry. Same CLI version paraform validates with
       - run: npm install -g @anthropic-ai/claude-code@2.1.331
+        working-directory: ${{ runner.temp }}
       - run: claude plugin validate --strict --profile directory .
 
   format:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npx --yes prettier@3.10.2 --check .
+      - run: npm install -g prettier@3.10.2
+        working-directory: ${{ runner.temp }}
+      - run: prettier --check .
 
   links:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: --no-progress README.md 'skills/**/*.md' '.claude-plugin/*.json'
 
   generated-only:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     permissions:
       pull-requests: read
     steps:
