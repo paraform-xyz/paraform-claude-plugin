@@ -26,7 +26,8 @@ jobs:
       # install outside the checkout: a PR's .npmrc must not pick the registry. Same CLI version paraform validates with
       - run: npm install -g @anthropic-ai/claude-code@2.1.331
         working-directory: ${{ runner.temp }}
-      - run: claude plugin validate --strict --profile directory .
+      - run: claude plugin validate --strict .
+      - run: claude plugin validate --strict --profile directory plugin
 
   format:
     runs-on: blacksmith-2vcpu-ubuntu-2404
@@ -49,7 +50,7 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --no-progress README.md 'skills/**/*.md' '.claude-plugin/*.json'
+          args: --no-progress README.md 'plugin/**/*.md' '.claude-plugin/*.json' 'plugin/.claude-plugin/*.json'
 
   generated-only:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'minh9000[bot]'
