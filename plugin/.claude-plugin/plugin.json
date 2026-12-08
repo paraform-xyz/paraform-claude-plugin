@@ -20,7 +20,7 @@
     "paraform",
     "talent"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.jpg",
   "documentationUrl": "https://docs.paraform.com/mcp/overview",
   "supportUrl": "https://knowledge.paraform.com",
   "privacyPolicyUrl": "https://www.paraform.com/privacy-policy",
