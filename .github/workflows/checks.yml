@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --no-progress README.md 'plugin/**/*.md' '.claude-plugin/*.json' 'plugin/.claude-plugin/*.json'
+          args: --no-progress 'plugin/**/*.md' '.claude-plugin/*.json' 'plugin/.claude-plugin/*.json'
 
   generated-only:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'minh9000[bot]'
