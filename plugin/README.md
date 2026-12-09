@@ -10,6 +10,8 @@ Claude acts as you. It sees only what your Paraform account can see and does onl
 
 Claude helps people make hiring decisions; it never makes them. It suggests and summarizes, and every decision about a candidate stays with you. Answers come live from your Paraform account under Paraform's privacy policy, and the connector keeps no copy of them.
 
+Once you say yes, Claude can take actions in Paraform that send messages, publish content, delete records, spend credits, change access, etc. Some actions also notify the Paraform team. The connector never records or watches anyone; it only reads what is already in your Paraform account.
+
 ## Get started
 
 Add the marketplace, install the plugin, then sign in with your Paraform account when asked:
